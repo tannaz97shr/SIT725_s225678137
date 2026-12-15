@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Books Catalogue</title>
+
+    <style>
+      body {
+        max-width: 42rem;
+        margin: 3rem auto;
+        padding: 0 1rem;
+        font:
+          1rem/1.6 system-ui,
+          sans-serif;
+        color: #222;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      button {
+        background: #17647c;
+        color: white;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      button:hover {
+        background: #124d60;
+      }
+
+      #books {
+        list-style: none;
+        padding: 0;
+      }
+
+      .book-item {
+        width: 100%;
+        text-align: left;
+        background: #f2f2f2;
+        color: #222;
+        margin-bottom: 6px;
+        border: 1px solid #ddd;
+      }
+
+      .book-item:hover,
+      .book-item.selected {
+        background: #dcebf0;
+      }
+
+      #book-details {
+        border: 1px solid #ccc;
+        background: #f8f8f8;
+        padding: 20px;
+        margin-top: 24px;
+        border-radius: 4px;
+      }
+
+      #book-details p {
+        margin: 8px 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <h1>Books Catalogue developed by s225678137</h1>
+
+      <p>Click the button below to get all books from the server:</p>
+
+      <button id="load-books">Get all books</button>
+
+      <p id="status" role="status"></p>
+
+      <ul id="books"></ul>
+
+      <section id="book-details" hidden>
+        <h2>Book Details</h2>
+
+        <p><strong>Title:</strong> <span id="title"></span></p>
+        <p><strong>Author:</strong> <span id="author"></span></p>
+        <p><strong>Year:</strong> <span id="year"></span></p>
+        <p><strong>Genre:</strong> <span id="genre"></span></p>
+        <p><strong>Summary:</strong> <span id="summary"></span></p>
+        <p><strong>Price (AUD):</strong> <span id="price"></span></p>
+      </section>
+    </main>
+
+    <script>
+      const status = document.querySelector("#status");
+      const list = document.querySelector("#books");
+      const details = document.querySelector("#book-details");
+
+      let detailRequest = 0;
+
+      function formatPrice(price) {
+        return Number(price.$numberDecimal ?? price).toFixed(2);
+      }
+
+      async function loadBooks() {
+        detailRequest++;
+        status.textContent = "Loading books...";
+        list.replaceChildren();
+        details.hidden = true;
+
+        try {
+          const response = await fetch("/api/books");
+
+          if (!response.ok) {
+            throw new Error("Request failed");
+          }
+
+          const books = await response.json();
+
+          for (const book of books) {
+            const item = document.createElement("li");
+            const button = document.createElement("button");
+
+            button.className = "book-item";
+            button.textContent = `${book.title} ${formatPrice(book.price)} AUD`;
+
+            button.addEventListener("click", () => {
+              loadBookDetails(book.id, button);
+            });
+
+            item.append(button);
+            list.append(item);
+          }
+
+          status.textContent = "";
+        } catch (error) {
+          status.textContent = "Could not load the books.";
+        }
+      }
+
+      async function loadBookDetails(id, button) {
+        const request = ++detailRequest;
+
+        status.textContent = "Loading book details...";
+        details.hidden = true;
+
+        document.querySelectorAll(".book-item").forEach((item) => {
+          item.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+
+        try {
+          const response = await fetch(`/api/books/${encodeURIComponent(id)}`);
+
+          if (!response.ok) {
+            throw new Error("Book not found");
+          }
+
+          const book = await response.json();
+
+          if (request !== detailRequest) return;
+
+          document.querySelector("#title").textContent = book.title;
+          document.querySelector("#author").textContent = book.author;
+          document.querySelector("#year").textContent = book.year;
+          document.querySelector("#genre").textContent = book.genre;
+          document.querySelector("#summary").textContent = book.summary;
+          document.querySelector("#price").textContent = formatPrice(
+            book.price,
+          );
+
+          details.hidden = false;
+          status.textContent = "";
+        } catch (error) {
+          if (request !== detailRequest) return;
+
+          status.textContent = "Could not load book details.";
+        }
+      }
+
+      document
+        .querySelector("#load-books")
+        .addEventListener("click", loadBooks);
+    </script>
+  </body>
+</html>

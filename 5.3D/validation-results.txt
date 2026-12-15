@@ -1,0 +1,82 @@
+SIT725_VALIDATION_TESTS
+BASE_URL=http://localhost:3000
+API_BASE=/api/books
+INFO|Generated uniqueId=b1797332822351
+TEST|T01|Valid create|POST|/api/books|expected=201|actual=201|pass=Y
+TEST|T02|Duplicate ID|POST|/api/books|expected=409|actual=409|pass=Y
+TEST|T03|Immutable ID on update|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T04|Unknown field CREATE|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T05|Unknown field UPDATE|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T06|Missing required field id|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T07|Missing required field title|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T08|Missing required field author|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T09|Missing required field year|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T10|Missing required field genre|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T11|Missing required field summary|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T12|Missing required field price|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T13|Invalid type for id|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T14|Invalid type for title|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T15|Invalid type for author|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T16|Invalid type for year|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T17|Invalid type for genre|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T18|Invalid type for summary|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T19|Invalid type for price|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T20|Invalid ID format|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T21|ID exceeds maximum length|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T22|ID has no digits|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T23|Blank title|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T24|Title too long|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T25|Blank author|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T26|Author too long|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T27|Year below minimum|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T28|Fractional year|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T29|Future publication year|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T30|Blank genre|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T31|Genre too long|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T32|Summary below minimum length|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T33|Summary exceeds maximum length|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T34|Negative price|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T35|Price exceeds maximum|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T36|Excess decimal precision|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T37|Invalid decimal price|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T38|Non-finite price|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T39|UPDATE Blank title|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T40|UPDATE Title too long|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T41|UPDATE Blank author|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T42|UPDATE Author too long|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T43|UPDATE Year below minimum|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T44|UPDATE Fractional year|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T45|UPDATE Future publication year|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T46|UPDATE Blank genre|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T47|UPDATE Genre too long|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T48|UPDATE Summary below minimum length|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T49|UPDATE Summary exceeds maximum length|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T50|UPDATE Negative price|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T51|UPDATE Price exceeds maximum|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T52|UPDATE Excess decimal precision|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T53|UPDATE Invalid decimal price|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T54|UPDATE Non-finite price|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T55|UPDATE invalid type for title|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T56|UPDATE invalid type for author|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T57|UPDATE invalid type for year|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T58|UPDATE invalid type for genre|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T59|UPDATE invalid type for summary|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T60|UPDATE invalid type for price|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T61|UPDATE null title|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T62|UPDATE null author|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T63|UPDATE null year|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T64|UPDATE null genre|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T65|UPDATE null summary|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T66|UPDATE null price|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T67|Reject MongoDB update operator|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T68|Reject internal MongoDB ID|POST|/api/books|expected=400|actual=400|pass=Y
+TEST|T69|Reject empty update|PUT|/api/books/b1797332822351|expected=400|actual=400|pass=Y
+TEST|T70|Update nonexistent book|PUT|/api/books/b179733282235135|expected=404|actual=404|pass=Y
+TEST|T71|Valid update|PUT|/api/books/b1797332822351|expected=200|actual=200|pass=Y
+TEST|T72|Minimum allowed price|PUT|/api/books/b1797332822351|expected=200|actual=200|pass=Y
+TEST|T73|Maximum allowed price|PUT|/api/books/b1797332822351|expected=200|actual=200|pass=Y
+TEST|T74|Current publication year|PUT|/api/books/b1797332822351|expected=200|actual=200|pass=Y
+TEST|T75|Minimum publication year|PUT|/api/books/b1797332822351|expected=200|actual=200|pass=Y
+TEST|T76|Integrity check|GET|/api/integrity-check42|expected=204|actual=204|pass=Y
+SUMMARY|pass=Y|failed=0|total=76
+COVERAGE|CREATE_FAIL=36|UPDATE_FAIL=33|TYPE=17|REQUIRED=20|BOUNDARY=13|LENGTH=18|TEMPORAL=2|UNKNOWN_CREATE=2|UNKNOWN_UPDATE=2|IMMUTABLE=1
